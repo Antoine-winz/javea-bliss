@@ -32,7 +32,7 @@ commentée dans `docs/seo-keyword-map.md`.
 - FR : appartement à vendre à Jávea, résidence secondaire Costa Blanca
 - ES : apartamento en venta en Jávea, piso en venta en Xàbia
 - DE : Wohnung kaufen Jávea, Zweitwohnsitz Costa Blanca
-- NL : appartement te koop in Jávea, tweede woning Costa Blanca
+- NL : appartement kopen Jávea, appartement te koop in Jávea, tweede woning Costa Blanca
 - IT : appartamento in vendita a Jávea, seconda casa Costa Blanca
 
 ## Données structurées

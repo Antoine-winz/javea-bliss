@@ -27,7 +27,7 @@ export const saleTitles: Record<Language, string> = {
   "fr": "Appartement à vendre à Jávea/Xàbia, Arenal | Jávea Bliss",
   "es": "Apartamento en venta en Jávea/Xàbia, Arenal | Jávea Bliss",
   "de": "Wohnung kaufen in Jávea/Xàbia, Arenal | Jávea Bliss",
-  "nl": "Appartement te koop in Jávea/Xàbia, Arenal | Jávea Bliss",
+  "nl": "Appartement kopen in Jávea – te koop bij het Arenal | Jávea Bliss",
   "it": "Appartamento in vendita a Jávea/Xàbia, Arenal | Jávea Bliss"
 };
 
@@ -36,7 +36,7 @@ const saleDescriptions: Record<Language, string> = {
   fr: 'Appartement rénové à vendre à Jávea : 80 m², 2 chambres et balcon, à env. 250 m de l’Arenal. Une résidence secondaire meublée. Demandez la brochure.',
   es: 'Apartamento reformado en venta en Jávea: 80 m², 2 dormitorios y balcón, a unos 250 m del Arenal. Segunda residencia amueblada. Solicite el folleto.',
   de: 'Renovierte Wohnung in Jávea kaufen: 80 m², 2 Schlafzimmer und Balkon, ca. 250 m zum Arenal-Strand. Möblierter Zweitwohnsitz. Broschüre anfordern.',
-  nl: 'Gerenoveerd appartement te koop in Jávea: 80 m², 2 slaapkamers en balkon, ca. 250 m van Arenal. Instapklare tweede woning. Vraag de brochure aan.',
+  nl: 'Appartement kopen in Jávea? Gerenoveerd appartement te koop: 80 m², 2 slaapkamers en balkon, ca. 250 m van Arenal. Instapklaar. Vraag de brochure aan.',
   it: 'Appartamento ristrutturato in vendita a Jávea: 80 m², 2 camere e balcone, a circa 250 m dall’Arenal. Seconda casa arredata. Richieda la brochure.'
 };
 
@@ -45,7 +45,7 @@ export const saleKeywords: Record<Language, string[]> = {
   en: ['apartment for sale in Jávea', 'apartment for sale in Xàbia', 'Arenal Beach apartment for sale', 'second home Costa Blanca', 'renovated furnished apartment', '2 bedroom apartment Jávea', 'property for sale by owner Jávea'],
   es: ['apartamento en venta en Jávea', 'piso en venta en Xàbia', 'apartamento en el Arenal', 'segunda residencia Costa Blanca', 'apartamento reformado y amueblado', 'apartamento 2 dormitorios Jávea', 'venta directa propietario Jávea'],
   de: ['Wohnung kaufen Jávea', 'Wohnung kaufen Xàbia', 'Wohnung kaufen Arenal-Strand', 'Zweitwohnsitz Costa Blanca', 'renovierte möblierte Wohnung', 'Wohnung mit 2 Schlafzimmern Jávea', 'Wohnung von privat Jávea'],
-  nl: ['appartement te koop in Jávea', 'appartement te koop in Xàbia', 'appartement Arenal-strand', 'tweede woning Costa Blanca', 'gerenoveerd gemeubileerd appartement', 'appartement 2 slaapkamers Jávea', 'appartement te koop van eigenaar Jávea'],
+  nl: ['appartement kopen Jávea', 'appartement te koop in Jávea', 'appartement te koop in Xàbia', 'appartement Arenal-strand', 'tweede woning Costa Blanca', 'gerenoveerd gemeubileerd appartement', 'appartement 2 slaapkamers Jávea', 'appartement te koop van eigenaar Jávea'],
   it: ['appartamento in vendita a Jávea', 'appartamento in vendita a Xàbia', 'appartamento Arenal', 'seconda casa Costa Blanca', 'appartamento ristrutturato e arredato', 'appartamento 2 camere Jávea', 'vendita diretta proprietario Jávea'],
 };
 

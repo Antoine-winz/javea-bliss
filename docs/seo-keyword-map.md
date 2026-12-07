@@ -33,7 +33,7 @@ Les autres pages (`/admin`, politique de confidentialité, brochures) sont en `n
 | FR | appartement à vendre Jávea | appartement Arenal · résidence secondaire Costa Blanca · vente directe propriétaire Jávea |
 | ES | apartamento en venta en Jávea | apartamento en el Arenal · segunda residencia Costa Blanca · venta directa propietario Jávea |
 | DE | Wohnung kaufen Jávea | Wohnung kaufen Arenal-Strand · Zweitwohnsitz Costa Blanca · Wohnung von privat Jávea |
-| NL | appartement te koop in Jávea | appartement Arenal-strand · tweede woning Costa Blanca · appartement te koop van eigenaar Jávea |
+| NL | appartement kopen Jávea (requête n° 1 dans Search Console, 07.12.2026) · appartement te koop in Jávea | appartement Arenal-strand · tweede woning Costa Blanca · appartement te koop van eigenaar Jávea |
 | IT | appartamento in vendita a Jávea | appartamento Arenal · seconda casa Costa Blanca · vendita diretta proprietario Jávea |
 
 ## Requêtes à surveiller (à vérifier dans Search Console)
