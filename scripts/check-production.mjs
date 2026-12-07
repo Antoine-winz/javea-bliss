@@ -52,6 +52,11 @@ async function main() {
     if (lang === 'en') {
       for (const asset of new Set(assets.map((match) => match[1]))) {
         await request(`https://javeabliss.com${asset}`);
+        // The bundle is ~430 kB raw: it must travel compressed.
+        const raw = await fetch(`https://javeabliss.com${asset}`, { headers: { 'accept-encoding': 'gzip, br' } });
+        assert.match(raw.headers.get('content-encoding') || '', /^(?:br|gzip)$/, `${asset}: served uncompressed`);
+        await raw.arrayBuffer();
+        console.log(`PASS ${asset} compressed (${raw.headers.get('content-encoding')})`);
       }
     }
   }

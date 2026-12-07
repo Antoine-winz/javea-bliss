@@ -4,6 +4,8 @@ import { languageRedirect } from "./language-redirect";
 import express, { type Request, Response, NextFunction } from "express";
 import path from "path";
 import { sameOriginWrites } from "./security";
+import { compressResponses, contentSecurityPolicy, installProcessGuards, setPublicFileHeaders } from "./http-hardening";
+import { RENTALS_ENABLED } from "../shared/site-access";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
@@ -28,6 +30,7 @@ app.get("/healthz", (_req, res) => {
 app.get("/", rootProbe);
 
 app.use(createIpBlocker(() => storage.listBlockedIps()));
+app.use(compressResponses);
 
 // Serve static files from client/public (flyer.html, robots.txt, etc.)
 const publicPath = path.resolve(process.cwd(), "client", "public");
@@ -48,21 +51,17 @@ app.use((req, res, next) => {
   // Security headers
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
-  res.setHeader('X-XSS-Protection', '1; mode=block');
+  // The legacy XSS auditor is gone from browsers and was itself exploitable; the
+  // Content-Security-Policy below is the protection. 0 switches the auditor off.
+  res.setHeader('X-XSS-Protection', '0');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   
   // Content Security Policy
-  res.setHeader('Content-Security-Policy', 
-    "default-src 'self'; " +
-    "script-src 'self' 'unsafe-inline' " + (process.env.NODE_ENV === "production" ? "" : "'unsafe-eval' ") + "https://replit.com https://cdn.emailjs.com https://www.googletagmanager.com; " +
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-    "img-src 'self' data: https:; " +
-    "font-src 'self' data: https://fonts.gstatic.com; " +
-    "connect-src 'self' wss: ws: https://api.emailjs.com https://www.google.com https://www.google-analytics.com https://*.google-analytics.com https://api.open-meteo.com; " +
-    "frame-src https://www.google.com; " +
-    "frame-ancestors 'self' https://*.replit.com https://*.replit.dev https://*.repl.co;"
-  );
+  res.setHeader('Content-Security-Policy', contentSecurityPolicy({
+    production: process.env.NODE_ENV === 'production',
+    rentalsEnabled: RENTALS_ENABLED,
+  }));
   
   // HSTS header for HTTPS enforcement
   if (req.secure || req.header('x-forwarded-proto') === 'https') {
@@ -89,7 +88,7 @@ app.use((req, res, next) => {
 app.get('/', languageRedirect);
 
 app.use(siteAccess);
-app.use(express.static(publicPath, { index: false }));
+app.use(express.static(publicPath, { index: false, setHeaders: setPublicFileHeaders }));
 app.use(express.json({ limit: "32kb" }));
 app.use(express.urlencoded({ extended: false, limit: "32kb" }));
 
@@ -140,6 +139,7 @@ app.use((req, res, next) => {
 
     // Default port 5000 (Replit's unfirewalled port); PORT env overrides for local dev.
     // This serves both the API and the client.
+    installProcessGuards(server);
     const port = process.env.PORT ? parseInt(process.env.PORT, 10) : 5000;
     server.listen({
       port,
